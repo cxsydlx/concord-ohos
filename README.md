@@ -57,6 +57,7 @@ phone's link-bound rates are left out. Figures, method and
 | Linux | arm64, x86_64 | Executable `concord` |
 | Windows | arm64, x86_64 | Executable `concord.exe` |
 | Android | arm64, armv7, x86_64 | Library `libconcord.so` |
+| HarmonyOS / OpenHarmony | arm64, x86_64 | Library `libconcord_ohos.so` |
 
 ## Download And Verify
 
@@ -98,6 +99,26 @@ and dashboards. [docs/config.yaml](docs/config.yaml) explains every key a profil
 
 Applications can also embed Concord, as a child process on desktop or as `libconcord.so` on Android, and drive it
 through the JSON-RPC API. [FlClash](https://github.com/chen08209/FlClash) is built this way.
+
+### HarmonyOS / OpenHarmony
+
+This fork adds native OpenHarmony targets for the FlClash HarmonyOS port. The build script is for Windows with the
+OpenHarmony native SDK (it finds the SDK through `OHOS_SDK_NATIVE`, `OHOS_NDK_HOME`, `DEVECO_SDK_HOME`, or the default
+DevEco Studio installation). Run it with PowerShell 7 from the repository root:
+
+```powershell
+# arm64 (aarch64-unknown-linux-ohos)
+pwsh -File tool/build_ohos.ps1
+# x86_64 (x86_64-unknown-linux-ohos)
+pwsh -File tool/build_ohos.ps1 -Target x86_64-unknown-linux-ohos
+# optional output directory
+pwsh -File tool/build_ohos.ps1 -Target x86_64-unknown-linux-ohos -OutDir D:\out
+```
+
+The default outputs are `target/dist-ohos/libconcord_ohos.so` (arm64) and
+`target/dist-ohos-x64/libconcord_ohos.so` (x86_64), each alongside a `dist.json`. The script sets up the clang/linker
+wrappers, points BoringSSL at the OpenHarmony C++ runtime, and runs the `xtask dist` build for the selected target.
+The `rust-toolchain.toml` in this repository includes both OHOS targets.
 
 ## Compatibility
 
