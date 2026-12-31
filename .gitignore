@@ -18,3 +18,4 @@
 /vendor/h2-tests/target
 
 .claude/settings.local.json
+*.log
